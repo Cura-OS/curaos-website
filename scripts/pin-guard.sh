@@ -19,7 +19,7 @@ if [[ -d .github/workflows ]]; then
     [[ -z "$ref" ]] && continue
     # Local/relative actions (./ or docker://) are exempt.
     case "$ref" in ./*|docker://*) continue ;; esac
-    if ! printf '%s' "$ref" | grep -Eq '@[0-9a-f]{40}$'; then
+    if ! grep -Eq '@[0-9a-f]{40}$' <<< "$ref"; then
       err "Action not SHA-pinned: $ref"
     fi
   done < <(grep -rhnE 'uses:[[:space:]]*\S+' .github/workflows 2>/dev/null | sed -E 's/^[0-9]+://' || true)
@@ -31,7 +31,7 @@ note "2 Dockerfile base images digest-pinned"
 while IFS= read -r f; do
   while IFS= read -r from; do
     img="${from#FROM }"
-    if ! printf '%s' "$img" | grep -Eq '@sha256:[0-9a-f]{64}'; then
+    if ! grep -Eq '@sha256:[0-9a-f]{64}' <<< "$img"; then
       err "Base image not digest-pinned in $f: $img"
     fi
   done < <(grep -E '^FROM ' "$f" || true)
@@ -44,7 +44,7 @@ note "3 manifest image refs digest-pinned or release-placeholder"
 while IFS= read -r ref; do
   img="$(printf '%s' "$ref" | sed -E 's/.*image:[[:space:]]*//; s/^-[[:space:]]*//; s/"//g' | tr -d ' ')"
   [[ -z "$img" ]] && continue
-  if printf '%s' "$img" | grep -Eq '@sha256:[0-9a-f]{64}|DIGEST_PINNED_AT_RELEASE'; then
+  if grep -Eq '@sha256:[0-9a-f]{64}|DIGEST_PINNED_AT_RELEASE' <<< "$img"; then
     continue
   fi
   err "Manifest image not digest-pinned/placeholder: $img"

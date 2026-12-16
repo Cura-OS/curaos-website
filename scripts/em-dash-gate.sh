@@ -23,7 +23,7 @@ EN_DASH="$(printf '\xe2\x80\x93')" # U+2013 en-dash, UTF-8 E2 80 93
 
 # Probe PCRE support by matching a known em-dash byte; a true PCRE engine
 # matches it, a non-PCRE grep exits non-zero and we use the byte path instead.
-if printf '%s' "$EM_DASH" | grep -qP '\x{2014}' 2>/dev/null; then
+if grep -qP '\x{2014}' 2>/dev/null <<< "$EM_DASH"; then
   # grep -rIlP: 0 = match listed, 1 = no match, >1 = real error.
   hits="$(grep -rIlP '[\x{2014}\x{2013}]' "${targets[@]}")" && status=0 || status=$?
   engine="grep -P"
