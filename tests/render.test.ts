@@ -115,9 +115,9 @@ describe("renderPage: link injection", () => {
 
   test("renders the demo CTA as a NON-navigational placeholder when not live", () => {
     const html = renderPage(CONTENT, LINKS, LTR);
-    // Coming-soon affordance is present...
+    // The statement is present...
     expect(html).toContain(`data-status="coming-soon"`);
-    expect(html.toLowerCase()).toContain("coming soon");
+    expect(html.toLowerCase()).toContain("no public demo at the moment");
     // ...and it is NOT a clickable link to the (dead) demo URL: no href to the
     // demo target anywhere, and the CTA is a <span role="link">, not an <a>.
     expect(html).not.toContain(`href="https://demo.curaos.example"`);
@@ -128,7 +128,7 @@ describe("renderPage: link injection", () => {
   test("renders the demo CTA as a real live link when demoLive is true", () => {
     const html = renderPage(CONTENT, { ...LINKS, demoLive: true }, LTR);
     expect(html).not.toContain(`data-status="coming-soon"`);
-    expect(html.toLowerCase()).not.toContain("coming soon");
+    expect(html.toLowerCase()).not.toContain("no public demo at the moment");
     // Live: it IS an <a href> to the demo tenant.
     expect(html).toMatch(/<a class="btn btn-ghost" href="https:\/\/demo\.curaos\.example">Live demo<\/a>/);
   });

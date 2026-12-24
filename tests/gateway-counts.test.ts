@@ -46,7 +46,7 @@ describe("public gateway count copy", () => {
       { value: String(services), label: "routed backend services" },
     ]));
     expect(domainClaims).toEqual(expect.arrayContaining([
-      expect.objectContaining({ path: "$.demoLinks.links[3].blurb", value: domains }),
+      expect.objectContaining({ path: "$.capabilities.intro", value: domains }),
     ]));
     expect(serviceClaims.map(({ value }) => value)).toEqual(
       Array(serviceClaims.length).fill(services),

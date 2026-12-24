@@ -50,9 +50,9 @@ describe("examples/site-content/site.json (fixture copy)", () => {
 describe(".github/workflows/pages.yml - air-gap + supply-chain invariants", () => {
   const wf = readFileSync(join(ROOT, ".github/workflows/pages.yml"), "utf8");
 
-  test("is workflow_dispatch-only (no push/pr/schedule auto-trigger)", () => {
-    expect(wf).toMatch(/on:\s*\n\s*workflow_dispatch:/);
-    expect(wf).not.toMatch(/^\s*push:/m);
+  test("publishes on a merge to main or by hand only (no pr/schedule trigger)", () => {
+    expect(wf).toMatch(/^on:\n  push:\n    branches: \[main\]\n  workflow_dispatch:\n\n/m);
+    expect(wf.match(/^\s*push:/gm)).toHaveLength(1);
     expect(wf).not.toMatch(/^\s*pull_request:/m);
     expect(wf).not.toMatch(/^\s*schedule:/m);
   });

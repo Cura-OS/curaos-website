@@ -23,7 +23,7 @@ Part of the CuraOS (Care Oriented Stack) platform. Provide the CuraOS public web
 | Field | Detail |
 |---|---|
 | Audience | Evaluators, operators, and community adopters. |
-| Homepage | [https://docs.curaos.abualruz.com](https://docs.curaos.abualruz.com) |
+| Homepage | [https://curaos-docs.abualruz.com](https://curaos-docs.abualruz.com) |
 | Exposure | Open |
 | License | Apache-2.0 |
 | Topics | `curaos` `website` `public-open`  |
@@ -101,9 +101,9 @@ bun run dev
 
 ## API and Usage
 
-See [docs.curaos.abualruz.com](https://docs.curaos.abualruz.com) (interim).
+See [curaos-docs.abualruz.com](https://curaos-docs.abualruz.com).
 
-See the public documentation at [docs.curaos.abualruz.com](https://docs.curaos.abualruz.com).
+See the public documentation at [curaos-docs.abualruz.com](https://curaos-docs.abualruz.com).
 
 
 
@@ -114,7 +114,7 @@ See the public documentation at [docs.curaos.abualruz.com](https://docs.curaos.a
 public alpha
 
 - Docs generated from `tools/codegen/src/repo-docs-emit.ts`.
-- Public documentation: [docs.curaos.abualruz.com](https://docs.curaos.abualruz.com).
+- Public documentation: [curaos-docs.abualruz.com](https://curaos-docs.abualruz.com).
 - Changelog: [CHANGELOG.md](./CHANGELOG.md).
 
 ---

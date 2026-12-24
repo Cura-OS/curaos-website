@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
@@ -74,6 +75,31 @@ describe("public listed app-project count copy", () => {
       expect(CANONICAL_CONTENT_DIR).toBeTruthy();
       expect(existsSync(join(CANONICAL_CONTENT_DIR!, "site.json"))).toBe(true);
     }
+  });
+
+  test("the finished page says nothing about a running service", () => {
+    const out = mkdtempSync(join(tmpdir(), "page-"));
+    try {
+      const build = Bun.spawnSync(["bash", "scripts/build.sh", "--content-dir", "content", "--docs-url", "https://docs.example.test", "--out", out], { cwd: ROOT });
+      expect(build.exitCode, build.stderr.toString()).toBe(0);
+      const page = readFileSync(join(out, "index.html"), "utf8");
+      const text = page.replace(/<(style|script)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ");
+      expect(text).toContain("no public demo at the moment");
+      expect(text).not.toMatch(/\blive (?:now|demo|deployment|surfaces)\b|coming soon|Pocket-ID|right now|reachable|already proven|proven for|publishes signed|abualruz\.com/i);
+      expect(text).not.toMatch(/\bLive\b/);
+      const hosts = [...page.matchAll(/href="https?:\/\/([^/"]+)/g)].map((match) => match[1]);
+      expect([...new Set(hosts)].sort()).toEqual(["docs.example.test", "github.com"]);
+    } finally {
+      rmSync(out, { recursive: true });
+    }
+  });
+
+  test("links no app and claims nothing that runs while there is no public demo", () => {
+    const site = readSite(LOCAL_SITE_JSON);
+    const copy = JSON.stringify(site);
+    expect(site.subhead).toContain("no public demo at the moment");
+    expect(site.apps.groups.flatMap((group) => group.apps).filter((app) => "href" in app)).toEqual([]);
+    expect(copy).not.toMatch(/abualruz\.com(?!\.)[/"]|Pocket-ID|right now|reachable/i);
   });
 
   test("derives local mirror claims from its listed brochure inventory", () => {

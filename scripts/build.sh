@@ -20,7 +20,7 @@ OUT_DIR="$(parse_flag out "$@")"; OUT_DIR="${OUT_DIR:-${REPO_ROOT}/site}"
 DOCS_URL="$(parse_flag docs-url "$@")"; DOCS_URL="${DOCS_URL:-https://docs.curaos.example}"
 DEMO_URL="$(parse_flag demo-url "$@")"; DEMO_URL="${DEMO_URL:-https://demo.curaos.example}"
 DEMO_LIVE="$(parse_flag demo-live "$@")"; DEMO_LIVE="${DEMO_LIVE:-false}"
-RELEASES_URL="$(parse_flag releases-url "$@")"; RELEASES_URL="${RELEASES_URL:-https://github.com/Cura-Care-Oriented-Stack/curaos/releases}"
+RELEASES_URL="$(parse_flag releases-url "$@")"; RELEASES_URL="${RELEASES_URL:-https://github.com/Cura-OS}"
 LANG_TAG="$(parse_flag lang "$@")"; LANG_TAG="${LANG_TAG:-en}"
 DIR_ATTR="$(parse_flag dir "$@")"; DIR_ATTR="${DIR_ATTR:-ltr}"
 

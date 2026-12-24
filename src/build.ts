@@ -363,7 +363,7 @@ if (import.meta.main) {
     docsUrl: flag("docs-url", "https://docs.curaos.example"),
     demoUrl: flag("demo-url", "https://demo.curaos.example"),
     demoLive: flag("demo-live", "false") === "true",
-    releasesUrl: flag("releases-url", "https://github.com/Cura-Care-Oriented-Stack/curaos/releases"),
+    releasesUrl: flag("releases-url", "https://github.com/Cura-OS"),
     lang: flag("lang", "en"),
     dir: dirFlag === "rtl" ? "rtl" : "ltr",
   });
