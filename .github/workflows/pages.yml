@@ -1,8 +1,10 @@
-# Publishes curaos.abualruz.com on GitHub Pages, started by hand after a merge to main. The address and the forced https are set in the
-# Pages settings of this repository. Runs on GitHub's own runners only and needs no secret.
+# Publishes curaos.abualruz.com on GitHub Pages after every merge to main. The address and the forced https are set in
+# the Pages settings of this repository. Runs on GitHub's own runners only and needs no secret.
 name: pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
