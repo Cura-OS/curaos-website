@@ -180,7 +180,7 @@ export interface LinkTargets {
   readonly demoUrl: string;
   /** Whether the demo tenant is live yet. S6 ships with it NOT live. */
   readonly demoLive: boolean;
-  /** Public release-artifacts landing surface (GitHub Releases). */
+  /** Where the public code is: the GitHub organization, as long as there is no public release page. */
   readonly releasesUrl: string;
 }
 
@@ -480,7 +480,7 @@ ${rows}
           <p class="gs-body">${esc(content.getStarted!.body)}</p>
           <p class="cta-row">
             <a class="btn btn-primary" href="${safeUrl(links.docsUrl)}">Read the docs</a>
-            <a class="btn btn-ghost" href="${safeUrl(links.releasesUrl)}">Releases</a>
+            <a class="btn btn-ghost" href="${safeUrl(links.releasesUrl)}">GitHub</a>
           </p>
         </div>
         <div class="terminal">
@@ -598,7 +598,7 @@ ${eyebrowStrip}${topnav}  <header class="hero">
           <p class="cta-row">
             <a class="btn btn-primary" href="${safeUrl(links.docsUrl)}">Documentation</a>
             ${demoCta}
-            <a class="btn btn-ghost" href="${safeUrl(links.releasesUrl)}">Releases</a>
+            <a class="btn btn-ghost" href="${safeUrl(links.releasesUrl)}">GitHub</a>
           </p>
           ${statsStrip}
         </div>

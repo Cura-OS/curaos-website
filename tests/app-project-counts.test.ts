@@ -76,6 +76,14 @@ describe("public listed app-project count copy", () => {
     }
   });
 
+  test("links no app and claims nothing that runs while there is no public demo", () => {
+    const site = readSite(LOCAL_SITE_JSON);
+    const copy = JSON.stringify(site);
+    expect(site.subhead).toContain("no public demo at the moment");
+    expect(site.apps.groups.flatMap((group) => group.apps).filter((app) => "href" in app)).toEqual([]);
+    expect(copy).not.toMatch(/abualruz\.com(?!\.)[/"]|Pocket-ID|right now|reachable/i);
+  });
+
   test("derives local mirror claims from its listed brochure inventory", () => {
     expectListedProjectCopy(readSite(LOCAL_SITE_JSON));
   });
