@@ -40,6 +40,12 @@ jobs:
         run: |
           bun install --frozen-lockfile
 
+      - name: Test
+        env:
+          # The published text is the one in this repository; the pull request compared it with its source.
+          CURAOS_WEBSITE_CONTENT_DIR: ${{ github.workspace }}/content
+        run: bun test
+
       - name: Build
         run: |
           bash scripts/build.sh --content-dir content --docs-url https://curaos-docs.abualruz.com

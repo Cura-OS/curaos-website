@@ -176,7 +176,7 @@ export interface SiteContent {
 export interface LinkTargets {
   /** Public docs site (S4 curaos-docs-site). */
   readonly docsUrl: string;
-  /** Public demo tenant (S7 #516); rendered "coming soon" until it lands. */
+  /** Public demo tenant (S7 #516); until it lands the page says that there is none. */
   readonly demoUrl: string;
   /** Whether the demo tenant is live yet. S6 ships with it NOT live. */
   readonly demoLive: boolean;
@@ -354,7 +354,7 @@ export function renderPage(
   // demoLive is true it becomes a real <a href> to the demo tenant.
   const demoCta = links.demoLive
     ? `<a class="btn btn-ghost" href="${safeUrl(links.demoUrl)}">Live demo</a>`
-    : `<span class="btn btn-ghost" role="link" aria-disabled="true" data-status="coming-soon">Live demo<span class="coming-soon-tag">(coming soon)</span></span>`;
+    : `<span class="btn btn-ghost" role="link" aria-disabled="true" data-status="coming-soon">No public demo at the moment</span>`;
 
   const eyebrowStrip = content.eyebrow
     ? `  <div class="eyebrow-strip"><p class="eyebrow">${esc(content.eyebrow)}</p></div>\n`
@@ -456,10 +456,10 @@ ${cards}
         const intro = content.demoLinks!.intro
           ? `        <p class="lead">${esc(content.demoLinks!.intro)}</p>\n`
           : "";
-        return `    <section class="wrap" aria-labelledby="live-h">
+        return `    <section class="wrap" aria-labelledby="more-h">
       <div class="section-head">
-        <p class="eyebrow">Live now</p>
-        <h2 id="live-h" class="h-section">${esc(content.demoLinks!.caption)}</h2>
+        <p class="eyebrow">Documentation and code</p>
+        <h2 id="more-h" class="h-section">${esc(content.demoLinks!.caption)}</h2>
 ${intro}      </div>
       <ul class="linklist reveal">
 ${rows}
@@ -552,7 +552,7 @@ ${cols}
   navItems.push(`<li><a href="#deploy-h">Deploy</a></li>`);
   if (content.status) navItems.push(`<li><a href="#status-h">Status</a></li>`);
   if (content.demoLinks)
-    navItems.push(`<li><a href="#live-h">Live</a></li>`);
+    navItems.push(`<li><a href="#more-h">Read more</a></li>`);
   navItems.push(
     `<li><a class="nav-cta" href="${safeUrl(links.docsUrl)}">Docs</a></li>`,
   );

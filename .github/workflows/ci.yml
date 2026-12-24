@@ -1,8 +1,8 @@
 name: CI
 
 # Automatic PR gate. Until this landed, nothing in this repo ran typecheck,
-# lint, or tests on a pull request: the only workflow here was pages.yml, which
-# is workflow_dispatch only. Not registered as a required status check.
+# lint, or tests on a pull request. pages.yml publishes after a merge to main and
+# runs the tests again first. Not registered as a required status check.
 #
 # STANDALONE variant of the fleet Shape B workflow, not the workspace-overlay
 # one. This repo is a submodule at the parent ROOT, so it is not a member of the

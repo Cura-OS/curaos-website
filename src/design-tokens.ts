@@ -242,7 +242,6 @@ main section + section{border-top:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-quiet)}
 .btn:focus-visible,a:focus-visible,.app-card:focus-visible,.linkrow:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 .btn[data-status=coming-soon]{opacity:.6;pointer-events:none;color:var(--fg-muted);background:var(--bg-elev);border-color:var(--border)}
-.coming-soon-tag{font-size:.75rem;margin-inline-start:.4rem;opacity:.9;font-weight:500}
 .section-head{max-width:54ch;margin:0 0 2.5rem}
 .section-head .lead{margin-top:.7rem}
 .positioning .lead{font-family:var(--font-display);font-size:clamp(1.3rem,1rem + 1.4vw,2rem);line-height:1.2;margin-top:0;font-weight:700;color:var(--fg);max-width:24ch;letter-spacing:-.01em}
