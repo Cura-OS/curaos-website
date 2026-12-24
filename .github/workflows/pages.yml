@@ -47,9 +47,7 @@ jobs:
         run: bun test
 
       - name: Build
-        run: |
-          bash scripts/build.sh --content-dir content --docs-url https://curaos-docs.abualruz.com
-          bash scripts/offline-smoke.sh
+        run: bash scripts/build-pages.sh
 
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0

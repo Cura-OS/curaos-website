@@ -11,7 +11,7 @@
     { "value": "22", "label": "listed frontend app projects" },
     { "value": "75", "label": "routed backend services" },
     { "value": "4", "label": "deployment targets" },
-    { "value": "0", "label": "external calls in air-gap" }
+    { "value": "0", "label": "external calls by design" }
   ],
   "pillars": [
     { "icon": "shield", "title": "Self-hosted first", "blurb": "You run it on your own infrastructure, inside your own network boundary. Managed cloud is an option, never a requirement, and there is no lock-in to leave behind." },
@@ -102,7 +102,7 @@
     { "icon": "cloud", "name": "Cloud SaaS", "blurb": "Hosted multi-tenant for teams that want managed convenience. The same binaries you can pull on-prem the day you want out, with per-tenant isolation and horizontal scale." },
     { "icon": "server", "name": "On-prem", "blurb": "Runs entirely inside your data center or VPC on self-hosted Kubernetes, with overlays opt-in: your identity provider, your network policy, your backup story. This is how we have run CuraOS ourselves so far." },
     { "icon": "split", "name": "Hybrid", "blurb": "Keep regulated workloads inside your boundary while bursting non-sensitive services out. The vendor runs the control plane; your data plane, audit, and secrets stay on your infrastructure, and the event bus spans both sides." },
-    { "icon": "lock", "name": "Home lab / air-gap", "blurb": "Zero-egress and fully offline, designed for zero external calls: no phone-home, no CDN. Zero-egress is already proven for the platform's own infrastructure and this very site, not yet for a full product tenant." }
+    { "icon": "lock", "name": "Home lab / air-gap", "blurb": "Designed for zero external calls and for running fully offline: no phone-home, no CDN. An offline installation of the complete platform has not been tested yet." }
   ],
   "status": {
     "caption": "What is real today, what is on the roadmap",
@@ -117,7 +117,7 @@
           "OIDC sign-in (Authorization Code with PKCE) through CuraOS's own identity service",
           "Workflow and BPM core, app and site builder, and automation core in place",
           "Neutral core plus overlay model with the downward dependency invariant holding, and PHI/PII scoped to overlay schemas",
-          "Air-gap zero-egress proven for the platform's own infrastructure and this site"
+          "This website and the documentation load nothing from other hosts; the platform is designed for zero external calls"
         ]
       },
       {

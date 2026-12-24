@@ -85,7 +85,7 @@ describe("public listed app-project count copy", () => {
       const page = readFileSync(join(out, "index.html"), "utf8");
       const text = page.replace(/<(style|script)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ");
       expect(text).toContain("no public demo at the moment");
-      expect(text).not.toMatch(/\blive (?:now|demo|deployment|surfaces)\b|coming soon|Pocket-ID|right now|reachable|abualruz\.com/i);
+      expect(text).not.toMatch(/\blive (?:now|demo|deployment|surfaces)\b|coming soon|Pocket-ID|right now|reachable|already proven|proven for|publishes signed|abualruz\.com/i);
       expect(text).not.toMatch(/\bLive\b/);
       const hosts = [...page.matchAll(/href="https?:\/\/([^/"]+)/g)].map((match) => match[1]);
       expect([...new Set(hosts)].sort()).toEqual(["docs.example.test", "github.com"]);
