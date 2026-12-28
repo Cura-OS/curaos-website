@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
-const CANONICAL_GATEWAY_COUNTS = { services: 75, domains: 162 } as const;
+const CANONICAL_GATEWAY_COUNTS = { services: 76, domains: 170 } as const;
 const CONTENT_DIR = process.env.CURAOS_WEBSITE_CONTENT_DIR
   ?? process.env.CONTENT_DIR
   ?? join(ROOT, "content");
@@ -43,7 +43,7 @@ describe("public gateway count copy", () => {
       expect.objectContaining({ path: "$.subhead", value: services }),
     ]));
     expect(site.stats).toEqual(expect.arrayContaining([
-      { value: String(services), label: "routed backend services" },
+      { value: String(services), label: "backend services in the gateway configuration" },
     ]));
     expect(domainClaims).toEqual(expect.arrayContaining([
       expect.objectContaining({ path: "$.capabilities.intro", value: domains }),
