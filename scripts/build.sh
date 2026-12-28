@@ -24,7 +24,7 @@ RELEASES_URL="$(parse_flag releases-url "$@")"; RELEASES_URL="${RELEASES_URL:-ht
 LANG_TAG="$(parse_flag lang "$@")"; LANG_TAG="${LANG_TAG:-en}"
 DIR_ATTR="$(parse_flag dir "$@")"; DIR_ATTR="${DIR_ATTR:-ltr}"
 
-have bun || die "bun not installed - run: mise install (or install bun 1.1.42)"
+have bun || die "bun not installed - run: mise install (or install bun 1.3.14)"
 
 log "render brochure (content=$CONTENT_DIR docs=$DOCS_URL demo=$DEMO_URL live=$DEMO_LIVE lang=$LANG_TAG dir=$DIR_ATTR)"
 mkdir -p "$OUT_DIR"
