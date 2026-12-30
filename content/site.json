@@ -9,7 +9,7 @@
   "description": "CuraOS is a composable, self-hosted-first platform: a generic neutral core with opt-in vertical overlays (Health, Education, ERP). Its public brochure lists 22 frontend app projects on a shared design system. The gateway configuration lists 78 backend services. CuraOS supports single sign-on through its own identity service and is designed for cloud, on-premises, hybrid, and air-gapped deployments. CuraOS is in active development (pre-1.0); the deployment profiles and overlay depth harden along the roadmap.",
   "stats": [
     { "value": "22", "label": "listed frontend app projects" },
-    { "value": "79", "label": "backend services in the gateway configuration" },
+    { "value": "78", "label": "backend services in the gateway configuration" },
     { "value": "4", "label": "deployment targets" },
     { "value": "0", "label": "external calls by design" }
   ],
